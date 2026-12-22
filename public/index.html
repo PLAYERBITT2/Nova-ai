@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA AI — Learn • Improve • Respect • Protect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-purple"></div>
+    <div class="orb orb-blue"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Chat history and navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="nova-logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="novaGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#A855F7" />
+                  <stop offset="0.5" stop-color="#6366F1" />
+                  <stop offset="1" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <circle cx="24" cy="24" r="20" stroke="url(#novaGrad)" stroke-width="2" stroke-opacity="0.45" />
+              <path d="M24 6L28.2 19.8L42 24L28.2 28.2L24 42L19.8 28.2L6 24L19.8 19.8L24 6Z" fill="url(#novaGrad)" />
+              <circle cx="24" cy="24" r="3.5" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">NOVA AI</span>
+            <span class="brand-tagline">Learn • Improve • Respect • Protect</span>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="newChatBtn" class="btn btn-primary full-width">
+          <span class="btn-icon">+</span> New Chat
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Chat History</div>
+      <nav id="chatHistoryList" class="chat-history-list" aria-label="Conversations"></nav>
+
+      <div class="sidebar-footer">
+        <div id="apiStatusPill" class="status-pill" title="Backend Gemini API Status">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">Checking connection...</span>
+        </div>
+        <div class="sidebar-footer-btns">
+          <button id="themeQuickToggle" class="btn btn-ghost" title="Toggle light or dark theme">
+            <span id="themeQuickIcon">☀️</span> <span id="themeQuickLabel">Light</span>
+          </button>
+          <button id="openSettingsBtn" class="btn btn-ghost" title="Open Settings">
+            ⚙️ Settings
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div class="topbar-title-wrap">
+            <h1 id="activeChatTitle" class="topbar-title">New Conversation</h1>
+            <div class="topbar-badges">
+              <span id="searchBadge" class="mini-badge active">🌐 Web Grounding On</span>
+              <span id="langBadge" class="mini-badge">🗣️ Auto (HI / Hinglish / EN)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="clearChatBtn" class="btn btn-outline-danger btn-sm" title="Clear current conversation">
+            🗑️ Clear Chat
+          </button>
+        </div>
+      </header>
+
+      <section id="chatContainer" class="chat-container" aria-live="polite">
+        <!-- Welcome Screen -->
+        <div id="welcomeView" class="welcome-view">
+          <div class="welcome-emblem">
+            <div class="emblem-ring"></div>
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="welcomeGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#C084FC" />
+                  <stop offset="0.5" stop-color="#6366F1" />
+                  <stop offset="1" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <path d="M32 6L38.5 25.5L58 32L38.5 38.5L32 58L25.5 38.5L6 32L25.5 25.5L32 6Z" fill="url(#welcomeGrad)" />
+              <circle cx="32" cy="32" r="5" fill="#FFFFFF" />
+            </svg>
+          </div>
+
+          <h2>Welcome to <span class="gradient-text">NOVA AI</span></h2>
+          <p class="welcome-sub">Learn • Improve • Respect • Protect</p>
+          <p class="welcome-desc">
+            Ask complex questions, solve coding or math problems, and chat naturally in <strong>English</strong>, <strong>हिंदी</strong>, or <strong>Hinglish</strong> — with transparent factuality markers and live Google Search grounding when available.
+          </p>
+
+          <div class="starter-grid">
+            <button class="starter-card" data-prompt="Explain quantum entanglement simply using a real-world analogy.">
+              <span class="starter-tag">Complex Topic</span>
+              <span class="starter-text">Explain quantum entanglement simply with an analogy</span>
+            </button>
+            <button class="starter-card" data-prompt="India mein EV aur solar energy ke latest trends kya hain? Hinglish mein clear points mein batao.">
+              <span class="starter-tag">Hinglish • Web Grounding</span>
+              <span class="starter-text">India mein EV aur solar energy trends (Hinglish)</span>
+            </button>
+            <button class="starter-card" data-prompt="प्रकृति, वन्यजीवों और पर्यावरण की रक्षा के लिए हम रोज़मर्रा के जीवन में क्या 5 कदम उठा सकते हैं?">
+              <span class="starter-tag">हिंदी • Nature & Compassion</span>
+              <span class="starter-text">प्रकृति और पर्यावरण की रक्षा के 5 व्यावहारिक कदम</span>
+            </button>
+            <button class="starter-card" data-prompt="Explain how to fix an async/await race condition in JavaScript with a clean code example.">
+              <span class="starter-tag">Problem Solving</span>
+              <span class="starter-text">Fix a JavaScript async/await race condition cleanly</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="messagesList" class="messages-list"></div>
+
+        <!-- Animated NOVA Loading Indicator -->
+        <div id="loadingIndicator" class="loading-row hidden" aria-label="NOVA AI is thinking">
+          <div class="avatar avatar-nova">
+            <div class="orbital-loader"><span></span><span></span></div>
+          </div>
+          <div class="loading-bubble">
+            <div class="neural-wave"><i></i><i></i><i></i><i></i></div>
+            <span id="loadingText">NOVA is thinking...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Helpful Error Banner with Retry -->
+      <div id="errorBanner" class="error-banner hidden" role="alert">
+        <div class="error-content">
+          <span class="error-icon">⚠️</span>
+          <span id="errorMessage">Something went wrong.</span>
+        </div>
+        <div class="error-actions">
+          <button id="retryBtn" class="btn btn-sm btn-ghost" type="button">↻ Retry</button>
+          <button id="dismissErrorBtn" class="icon-btn" type="button" aria-label="Dismiss error">✕</button>
+        </div>
+      </div>
+
+      <!-- Message Composer -->
+      <footer class="composer-wrap">
+        <form id="chatForm" class="composer">
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="Message NOVA AI in English, हिंदी, or Hinglish..."
+            aria-label="Message NOVA AI"
+            required
+          ></textarea>
+          <button id="sendBtn" type="submit" class="btn-send" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+        <p class="composer-footnote">
+          NOVA clearly separates web-grounded facts from general or uncertain information. Verify critical decisions independently.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div id="settingsBackdrop" class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="settingsTitle">NOVA AI Settings</h2>
+          <p class="modal-subtitle">Customize themes, language, grounding & inspect NOVA’s Core Rules</p>
+        </div>
+        <button id="closeSettingsBtn" class="icon-btn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setting-group">
+          <h3>Appearance & Language</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Theme</div>
+              <div class="setting-desc">Switch between Futuristic Dark and Clean Light modes</div>
+            </div>
+            <select id="settingTheme" class="select-input">
+              <option value="dark">Futuristic Dark</option>
+              <option value="light">Clean Light</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Conversation Language</div>
+              <div class="setting-desc">Auto-detect seamlessly follows Hindi, Hinglish, or English</div>
+            </div>
+            <select id="settingLanguage" class="select-input">
+              <option value="auto">Auto-Detect (HI / Hinglish / EN)</option>
+              <option value="english">English</option>
+              <option value="hinglish">Hinglish</option>
+              <option value="hindi">Hindi (हिंदी)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Search Grounding & Factuality</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Google Search Grounding</div>
+              <div class="setting-desc">Uses live Search when supported by your API key/tier; automatically falls back safely on Free Tier</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingUseSearch" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Factuality & Source Badges</div>
+              <div class="setting-desc">Show grounded vs. unverified indicators and web links below responses</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settingShowBadges" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>NOVA’s Four Core Rules</h3>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <span class="rule-num">01</span>
+              <div>
+                <strong>Human Safety & Emotions</strong>
+                <p>Respect humans, their dignity, emotions, and safety.</p>
+              </div>
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">02</span>
+              <div>
+                <strong>Animal Safety & Compassion</strong>
+                <p>Respect animals and never encourage cruelty or harm.</p>
+              </div>
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">03</span>
+              <div>
+                <strong>Nature & Environmental Safety</strong>
+                <p>Protect nature, wildlife, and ecosystems.</p>
+              </div>
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">04</span>
+              <div>
+                <strong>Continuous Self-Improvement</strong>
+                <p>Learn from feedback, correct mistakes, admit limits, and never falsely claim to alter your underlying model.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>Security & Local Data</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Server Connection & Secret Handling</div>
+              <div id="settingsApiDetails" class="setting-desc">Checking backend status...</div>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Clear Stored Chat History</div>
+              <div class="setting-desc">Remove all saved conversations from this browser</div>
+            </div>
+            <button id="clearAllHistoryBtn" class="btn btn-outline-danger btn-sm">Delete All Chats</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
