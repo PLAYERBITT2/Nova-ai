@@ -303,7 +303,52 @@
       </div>
     </div>
   </div>
+<!-- NOVA VOICE BUTTON - START -->
+<button id="novaMicBtn" style="position:fixed; bottom:90px; right:15px; z-index:9999; width:55px; height:55px; border-radius:50%; border:none; background:#ff3b30; font-size:24px;">🎤</button>
 
+<script>
+let micBtn = document.getElementById('novaMicBtn');
+let rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+if(rec){
+  rec.lang = 'hi-IN';
+  rec.onresult = (e) => {
+    let text = e.results[0][0].transcript;
+    // Jo bola wo input me daal de
+    let input = document.querySelector('input[type="text"], textarea, #chatInput, #userInput, input');
+    if(input){
+      input.value = text;
+      input.focus();
+      // Enter dabane jaisa kar de taaki Nova ko chala jaye
+      input.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', bubbles:true}));
+      let form = input.closest('form');
+      if(form) form.requestSubmit ? form.requestSubmit() : null;
+    } else {
+      alert("Tu bola: " + text);
+    }
+  };
+}
+micBtn.onclick = () => {
+  try{ rec.start(); micBtn.innerText = "🎧"; }
+  catch(e){ rec.stop(); micBtn.innerText = "🎤"; }
+};
+
+// Nova jab jawab dega to bolega bhi
+let lastSpoken = "";
+let observer = new MutationObserver(()=>{
+  let msgs = document.querySelectorAll('.ai-msg, .nova-msg, .assistant, .message.ai, .msg.nova');
+  if(msgs.length){
+    let last = msgs[msgs.length-1].innerText;
+    if(last && last !== lastSpoken){
+      lastSpoken = last;
+      let v = new SpeechSynthesisUtterance(last);
+      v.lang = 'hi-IN';
+      speechSynthesis.speak(v);
+    }
+  }
+});
+observer.observe(document.body, {childList:true, subtree:true});
+</script>
+<!-- NOVA VOICE BUTTON - END -->
   <script src="/app.js" type="module"></script>
 </body>
 </html>
